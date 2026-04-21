@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assemble Template</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: #333;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      z-index: 10;
+    }
+
+    .logo {
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    .nav-links a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: white;
+      font-size: 14px;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(150,120,110,0.7), rgba(150,120,110,0.7)),
+                  url('https://images.unsplash.com/photo-1524758631624-e2822e304c36') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+
+      animation: fadeIn 1.2s ease-in;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      background: #333;
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 2px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #000;
+      transform: scale(1.05);
+    }
+
+    /* SECTION */
+    .section {
+      padding: 80px 20px;
+      text-align: center;
+      background: #f5f5f5;
+
+      opacity: 0;
+      transform: translateY(40px);
+      animation: slideUp 1s ease forwards;
+      animation-delay: 0.3s;
+    }
+
+    .section h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .section p {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* PURCHASE SECTION */
+    .purchase {
+      padding: 120px 20px;
+      text-align: center;
+      background: white;
+    }
+
+    .plans {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .card {
+      width: 220px;
+      padding: 25px;
+      background: #f5f5f5;
+      border-radius: 10px;
+      transition: 0.3s;
+      animation: fadeIn 1s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .price {
+      font-size: 24px;
+      margin: 15px 0;
+    }
+
+    .card button {
+      padding: 10px 15px;
+      background: #333;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card button:hover {
+      background: black;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .plans {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="logo">ASSEMBLE</div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Pages</a>
+      <a href="#">Portfolio</a>
+      <a href="#">Blog</a>
+      <a href="#">Shop</a>
+      <a href="#purchase">Purchase</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>ASSEMBLE</h1>
+    <p>Beautiful templates for your awesome portfolio projects</p>
+    <a href="#purchase" class="btn">PURCHASE NOW</a>
+  </section>
+
+  <!-- INFO -->
+  <section class="section">
+    <h2>18 Beautiful Homepages</h2>
+    <p>
+      With Assemble you can choose from a stunning collection of 18 carefully designed homepage examples
+    </p>
+  </section>
+
+  <!-- PURCHASE -->
+  <section id="purchase" class="purchase">
+    <h2>Choose Your Plan</h2>
+
+    <div class="plans">
+      <div class="card">
+        <h3>Basic</h3>
+        <p class="price">$10</p>
+        <button onclick="alert('Basic Selected')">Buy</button>
+      </div>
+
+      <div class="card">
+        <h3>Pro</h3>
+        <p class="price">$25</p>
+        <button onclick="alert('Pro Selected')">Buy</button>
+      </div>
+
+      <div class="card">
+        <h3>Premium</h3>
+        <p class="price">$50</p>
+        <button onclick="alert('Premium Selected')">Buy</button>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
